@@ -3,7 +3,6 @@
 
 #include "lib_std_facilities.h"
 #include "object.h"
-using namespace std;
 
 /*
 Initalize a castle
@@ -12,10 +11,19 @@ Initalize a castle
 class Castle : public Object {
 public:
     int health = 100;
-    int initialPosition[19][0];
-    // Castle() {view = " 🏰 "; }
+    int x = 19; 
+    int y = 0; 
     Castle() {
         view = "  🏰  ";
     }
+
+    int displayHealth() {
+        return health;
+    }
+
+    bool isCastle() override {
+        return true;
+    }
 };
+
 #endif

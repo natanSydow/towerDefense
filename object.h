@@ -2,19 +2,31 @@
 #define OBJECT_H
 
 #include "lib_std_facilities.h"
-using namespace std;
 
 /*
-Common mother class for all the game objects, 
-so that they can be easily put together in the grid. 
+Common base class for all the game objects, 
+so that they can be easily put together on the grid. 
 */
-              
+
 class Object {
 public:
     string view = "view error?"; // if it's displayed something is not right
+    int x, y;
     virtual bool isTower() {
         return false;
     }
+    virtual bool isEnemy() {
+        return false;
+    }
+    virtual bool isBlank() {
+        return false;
+    }
+    virtual bool isCastle() {
+        return false;
+    }
+
+    // for deleting objects after running the program
+    virtual ~Object() = default;
 };
 
 

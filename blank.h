@@ -2,7 +2,7 @@
 #define BLANK_H
 
 #include "lib_std_facilities.h"
-#include "object_2.h"
+#include "object.h"
 
 /*
 Blank square on the grid
@@ -17,6 +17,7 @@ public:
     bool isBlank() override {
         return true;
     }
+    
 };
 
 #endif

@@ -4,53 +4,29 @@
 #include "lib_std_facilities.h"
 #include "object.h"
 #include "enemy.h"
-#include <type_traits>
-// #include "grid.h"
-using namespace std;
-
-/*
-Initalize towers and let the user choose their placement 
-*/
 
 class Tower : public Object {
 public:
-    int position[2];
-    Tower() {
+    int x, y; // to replace pos
+    int damage = 1;
+    Tower(int row, int col) {
         view = "  ♜  ";
-    }
-    void assignPosition(int r, int c) {
-        position[0] = r; 
-        position[1] = c;
+        x = row;
+        y = col;
     }
 
     bool isTower() override {
         return true;
     }
 
-    void attack(Enemy& enemy) {
-        enemy.health -= 1;
-        cout << "damage dealt!\n";
+    void attack(Enemy* enemy) {
+        /*
+        1. Takes an enemy as an argument
+        2. Takes its hp directly 
+        */
+        enemy->health -= damage;
+        // cout << "enemy attacekd!\n" << "enemy remaining health: " << enemy->health << endl; // for testing 
     }
 };
 
-// template <typename T>
-// bool isTower(T& obj) {
-//     if constexpr (requires { obj.isTower(); }) { // C++20 feature
-//         return true;
-//     } else {
-//         return false;
-//     }
-// }
-
 #endif
-
-
-// void attack(Grid& grid) {
-//     // give 1 damage
-//     int row, column = position[0][0], position[0][1];
-
-//     while (true) {
-//         break;
-//     }
-//     }
-// }
