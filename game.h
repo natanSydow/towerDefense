@@ -8,7 +8,7 @@
 #include "enemy.h"
 #include "castle.h"
 #include <thread> // for sleep func
-#include <chrono> // that too
+#include <chrono> // for sleep func
 
 class Game {
 public:
@@ -22,28 +22,12 @@ public:
 public:
     Game(Grid& g, Opponent& c) : gameGrid(g), CPU(c) {} // constructor 
 
-    void initializeGameAuto() {
-        cout << "The game begins!\n\n";
-        orderPlacingATowerTest2(5, 4);
-        // orderPlacingATowerTest2(5, 10);
-        // orderPlacingATowerTest2(5, 16);
-        // orderPlacingATowerTest2(5, 19);
-        // orderPlacingATowerTest2(5, 16);
-    }
-
-    
-    void orderPlacingATowerTest2(int r, int c) {
-        // test for placing a single tower at once, manually
-        Tower* newTower = new Tower(r-1, c-1);
-        gameGrid.matrix[r-1][c-1] = newTower;
-        towersOnGrid.push_back(*newTower); 
-    }
 
     void initializeGame() {
         /*
-        1. Display "Game has started!" or something
-        3. Call for placing the towers
-        4. start the game?
+        1. Display "The game begins!" 
+        2. Call for placing the towers
+        3. start the game?
         */
         cout << "The game begins!\n\n";
 
@@ -60,20 +44,21 @@ public:
         }
     }
 
+    
     bool run() {
         // run 5 waves and break if castle is destroyed 
         bool win = true;
         for (int waveNumber = 1; waveNumber < 6; waveNumber++){
             cout << "\nWave nr " << waveNumber << "\n\n";
-            this_thread::sleep_for(chrono::seconds(3));
+            this_thread::sleep_for(chrono::seconds(3)); // 3 sec break between each wave
             wave(); 
             if (castle->health <= 0) {
                 win = false;
                 break;
             }
-            if (score >= waveNumber * 80) {
+            if (score >= waveNumber * 80 && waveNumber < 5) {
                 CPU.strongerEnemiesAllowed();
-                cout << "Enemies getting stronger!" << endl;
+                cout << "Enemies are getting stronger!" << endl;
                 }
         }
         return win;
@@ -108,23 +93,21 @@ public:
                 orderPlacingEnemy();
                 enemyCount++;              
             }
-
             orderTowersToAttack();
             checkEnemyHealth();
             orderEnemiesToMove();
-            if (castle->displayHealth() <= 0) { // need to end the game completely, not just the current wave
-                cout << "game over, you lost!" << endl;
+            if (castle->displayHealth() <= 0) { 
+                // cout << "game over, you lost!" << endl;
                 playerWon = false;
                 break; 
             }
 
-            if (enemiesOnGrid.size() <= 0 && enemyCount >= 10) { // to not break before all enemies are put on the grid
+            if (enemiesOnGrid.size() <= 0 && enemyCount >= 10) { // to not break before all 10 enemies are put on the grid
                 playerWon = true;
                 break;
             }
 
-            this_thread::sleep_for(chrono::seconds(1));
-
+            this_thread::sleep_for(chrono::seconds(3)); // for readability
             gameStatus();
     
         }
@@ -240,6 +223,31 @@ public:
     }
 
     virtual ~Game() = default;
+
+ 
+    /*
+    Additional functions for the purpose of easier testing 
+    */
+
+    void initializeGameAuto() { 
+        // for easier testing 
+        cout << "The game begins!\n\n";
+        orderPlacingATowerTest2(5, 4);
+        orderPlacingATowerTest2(5, 10);
+        orderPlacingATowerTest2(5, 16);
+        orderPlacingATowerTest2(5, 19);
+        orderPlacingATowerTest2(5, 16);
+    }
+
+    
+    void orderPlacingATowerTest2(int r, int c) {
+        // test for placing a single tower at once, manually
+        Tower* newTower = new Tower(r-1, c-1);
+        gameGrid.matrix[r-1][c-1] = newTower;
+        towersOnGrid.push_back(*newTower); 
+    }
+
+
 
 };
 

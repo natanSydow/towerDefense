@@ -7,7 +7,7 @@
 
 class Tower : public Object {
 public:
-    int x, y; // to replace pos
+    int x, y; 
     int damage = 1;
     Tower(int row, int col) {
         view = "  ♜  ";
@@ -25,7 +25,6 @@ public:
         2. Takes its hp directly 
         */
         enemy->health -= damage;
-        // cout << "enemy attacekd!\n" << "enemy remaining health: " << enemy->health << endl; // for testing 
     }
 };
 

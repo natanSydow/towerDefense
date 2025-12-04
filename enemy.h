@@ -40,17 +40,17 @@ public:
         1. check if the next square is available
         2. move forward if yes, move diagnoally if not
         3. check if you're on the last row
-        4. activate attack castle if yes, continue if not
+        4. attack castle if yes, continue if not
         */
 
         if (grid.matrix[x+1][y]->isBlank()) { // forward move 
-            x++; // increment by speed value, to implement 
+            x += speed; // increment by speed value, to implement 
         } else if (grid.matrix[x+1][y+1]->isBlank() && y < 19) { // left diagonal move
             y++;
-            x++;
+            x += speed;
         } else if (grid.matrix[x+1][y-1]->isBlank() && y > 1) { // right diagonal move
             y--;
-            x++;
+            x += speed;
         } else {cout << "enemy stuck" << endl;} // no moves available, enemy stuck
         vector <int> newCords = {x, y};
 
